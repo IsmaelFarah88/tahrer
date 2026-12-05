@@ -19,13 +19,21 @@ python -m http.server 8080
 
 ثم افتح: <http://localhost:8080>
 
+## المزامنة السحابية (Firebase)
+
+رسائل «جدار سوريا المستقبل» ونتائج «تحدّي المعرفة» تُحفظ في **Cloud Firestore** لتظهر عند جميع الزوار وأجهزة المعرض، مع بقاء النسخة المحلية (`localStorage` + IndexedDB) كاحتياط عند انقطاع الإنترنت.
+
+- إعدادات المشروع: `firebase-config.js`
+- طبقة المزامنة: `cloud.js`
+- المجموعات: `tahrer_wishes` و `tahrer_scores`
+- قواعد الأمان: من لوحة Firebase → Firestore → Rules (قراءة عامة، وإنشاء فقط، ولا حذف)
+
+عند أول زيارة لجدار سوريا المستقبل تُزرع الرسائل الافتتاحية تلقائياً إذا كانت المجموعة فارغة. أسماء المستندات تأتي من المتصفح، وتُرفض أي كتابة لا تطابق القواعد.
+
 ## النشر على GitHub Pages
 
-1. من صفحة المستودع على GitHub: **Settings → Pages**.
-2. ضمن **Build and deployment** اختر **Deploy from a branch**.
-3. اختر الفرع `main` والمجلد `/ (root)` ثم **Save**.
-4. انتظر دقيقة تقريباً، وسيصبح الموقع متاحاً على:
+النشر يتم تلقائياً عبر GitHub Actions عند كل دفع إلى `main` (ملف `.github/workflows/deploy-pages.yml`)، والمصدر في إعدادات Pages هو **GitHub Actions**.
 
-   <https://ismailfarah88.github.io/tahrer/>
+الموقع المباشر: <https://ismaelfarah88.github.io/tahrer/>
 
 > ملاحظة: تفعيل GitHub Pages لمستودع **خاص** يتطلب خطة GitHub Pro، أما المستودع **العام** فالنشر مجاني.

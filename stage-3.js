@@ -349,11 +349,51 @@
 
   function addLeaderboardEntry(name, correct, total, points, title) {
     const entries = loadLeaderboard();
-    entries.push({ name, correct, total, points, title, date: Date.now() });
+    const entry = {
+      id: "score-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      name, correct, total, points, title, date: Date.now()
+    };
+    entries.push(entry);
     entries.sort((a, b) => b.points - a.points || b.correct - a.correct);
     saveLeaderboard(entries.slice(0, 20));
     renderLeaderboard();
+    if (window.TahrerCloud && window.TahrerCloud.ready) {
+      window.TahrerCloud.addScore(entry);
+    }
   }
+
+  /* ---------- المزامنة السحابية: لوحة الشرف تظهر عند جميع الزوار ---------- */
+  let cloudActive = false;
+
+  function applyCloudScores(list) {
+    if (!Array.isArray(list)) return;
+    if (list.length === 0 && loadLeaderboard().length > 0) return;
+    saveLeaderboard(list.slice(0, 20));
+    renderLeaderboard();
+  }
+
+  function connectCloud() {
+    const cloud = window.TahrerCloud;
+    if (!cloud || !cloud.ready || cloudActive) return;
+    cloudActive = true;
+    const localScores = loadLeaderboard();
+    cloud.onScores(applyCloudScores);
+    cloud.migrateScores(localScores);
+
+    if (importBoardInput) {
+      const importLabel = importBoardInput.closest("label");
+      if (importLabel) importLabel.style.display = "none";
+      importBoardInput.disabled = true;
+    }
+    if (clearLeaderboardBtn) {
+      clearLeaderboardBtn.disabled = true;
+      clearLeaderboardBtn.style.opacity = "0.5";
+      clearLeaderboardBtn.title = "تُدار النتائج سحابياً وتظهر لجميع الزوار";
+    }
+  }
+
+  document.addEventListener("tahrer-cloud-ready", connectCloud);
+  if (window.TahrerCloud && window.TahrerCloud.ready) connectCloud();
 
   function launchConfetti() {
     if (!confettiCanvas) return;

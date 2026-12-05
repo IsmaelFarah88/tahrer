@@ -221,6 +221,51 @@
     }
   });
 
+  /* ---------- المزامنة السحابية: الرسائل تظهر عند جميع الزوار ---------- */
+  let cloudActive = false;
+  const pendingLocalWishes = [];
+
+  function applyCloudWishes(list) {
+    if (!Array.isArray(list)) return;
+    if (list.length === 0 && wishes.length > 0) return;
+    const cloudIds = new Set(list.map((item) => item.id));
+    for (let i = pendingLocalWishes.length - 1; i >= 0; i -= 1) {
+      if (cloudIds.has(pendingLocalWishes[i].id)) pendingLocalWishes.splice(i, 1);
+    }
+    wishes = pendingLocalWishes.concat(list);
+    renderWall(null);
+    updateStats();
+    showSaveStatus("مزامنة سحابية مباشرة — تظهر للجميع");
+  }
+
+  function connectCloud() {
+    const cloud = window.TahrerCloud;
+    if (!cloud || !cloud.ready || cloudActive) return;
+    cloudActive = true;
+
+    const localWishes = loadWishes();
+    cloud.seedWishes(defaultWishes);
+    cloud.onWishes(applyCloudWishes);
+    cloud.migrateWishes(localWishes, defaultWishes.map((wish) => wish.id));
+
+    if (importJsonInput) {
+      const importLabel = importJsonInput.closest("label");
+      if (importLabel) importLabel.style.display = "none";
+      importJsonInput.disabled = true;
+    }
+    if (autoSaveBadge) autoSaveBadge.textContent = "مزامنة سحابية مباشرة";
+  }
+
+  document.addEventListener("tahrer-cloud-ready", connectCloud);
+  document.addEventListener("tahrer-cloud-status", (event) => {
+    if (!autoSaveBadge) return;
+    const status = event.detail && event.detail.status;
+    if (status === "ready") autoSaveBadge.textContent = "مزامنة سحابية مباشرة";
+    else if (status === "error") autoSaveBadge.textContent = "تعذّر الحفظ السحابي — تم الحفظ محلياً";
+    else if (status === "offline") autoSaveBadge.textContent = "غير متصل — حفظ محلي مؤقت";
+  });
+  if (window.TahrerCloud && window.TahrerCloud.ready) connectCloud();
+
   function updateStats() {
     statTotal.textContent = String(wishes.length);
     statStudents.textContent = String(wishes.filter((w) => w.role === "طالب").length);
@@ -320,6 +365,9 @@
     likeBtn.addEventListener("click", () => {
       wish.likes = (wish.likes || 0) + 1;
       saveWishes(wishes);
+      if (window.TahrerCloud && window.TahrerCloud.ready) {
+        window.TahrerCloud.likeWish(wish);
+      }
       likeBtn.classList.add("liked");
       const countSpan = likeBtn.querySelector("span");
       if (countSpan) countSpan.textContent = String(wish.likes);
@@ -391,7 +439,7 @@
     wishError.textContent = "";
 
     const newWish = {
-      id: "wish-" + Date.now(),
+      id: "wish-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
       author: author,
       role: role,
       message: message.slice(0, MAX_CHARS),
@@ -399,8 +447,12 @@
       likes: 0
     };
 
+    pendingLocalWishes.push(newWish);
     wishes.unshift(newWish);
     saveWishes(wishes);
+    if (window.TahrerCloud && window.TahrerCloud.ready) {
+      window.TahrerCloud.addWish(newWish);
+    }
     clearDraft();
     activeRoleFilter = "الكل";
     renderWallFilters();
@@ -456,6 +508,7 @@
   });
 
   importJsonInput.addEventListener("change", (e) => {
+    if (cloudActive) return;
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
