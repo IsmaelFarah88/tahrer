@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة النصر والتحرير — المحطة 01: البداية والذاكرة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/arabic-white.svg"
+          alt="اليوم الوطني السوري — عيد التحرير"
+          class="brand-logo-img"
+        >
+        <div class="brand-titles">
+          <span class="brand-title">رحلة النصر والتحرير</span>
+          <span class="brand-subtitle">استعدناها.. ونبنيها معاً</span>
+        </div>
+      </div>
+
+      <nav class="station-dock" aria-label="التنقل بين محطات المعرض">
+        <a href="stage-1.html" class="station-step-link active">
+          <span class="station-step-num">01</span>
+          <span>البداية والذاكرة</span>
+        </a>
+        <a href="stage-2.html" class="station-step-link">
+          <span class="station-step-num">02</span>
+          <span>الذاكرة البصرية</span>
+        </a>
+        <a href="stage-3.html" class="station-step-link">
+          <span class="station-step-num">03</span>
+          <span>تحدّي المعرفة</span>
+        </a>
+        <a href="stage-4.html" class="station-step-link">
+          <span class="station-step-num">04</span>
+          <span>سوريا المستقبل</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="supervisorOpenBtn" type="button" class="supervisor-trigger-btn" title="لوحة تحكم المعلم المشرف">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>لوحة المشرف</span>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="sound-toggle-btn" title="تفعيل أو كتم المؤثرات الصوتية" aria-label="تبديل الصوت">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <div class="stage-badge" aria-label="المحطة الحالية">
+          <span class="stage-badge-dot"></span>
+          <span class="stage-badge-num">المحطة 01</span>
+          <span class="stage-badge-sep">|</span>
+          <span>البداية والذاكرة</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- الافتتاحية الرسمية بالهوية البصرية لليوم الوطني السوري -->
+    <section class="identity-hero">
+      <div class="identity-hero-content">
+        <div class="identity-kicker">
+          <span>معرض ثانوية الغزلانية التفاعلي — ٥ إلى ٨ كانون الأول</span>
+        </div>
+        <h1 class="identity-hero-title">من وجع الزنازين وأمهات الصبر.. إلى فجر النصر والتحرير</h1>
+        <p class="identity-hero-desc">
+          رحلة بصرية وتاريخية ممتدة عبر ثمانية فصول، نستذكر فيها تضحيات الشهداء ومعاناة المعتقلين، ونعيش لحظات التحرير في المدن السورية وصولاً إلى عهد البناء والعمل المشترك.
+        </p>
+        <a href="#stageTheater" class="btn btn-cream">
+          <span>ابدأ الرحلة عبر الفصول الثمانية</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="identity-hero-logos">
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/arabic-white.svg"
+          alt="٨ كانون الأول — اليوم الوطني السوري — عيد التحرير"
+          class="hero-main-calligraphy"
+        >
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/slogan-h-white.svg"
+          alt="استعدناها.. ونبنيها معاً"
+          class="hero-slogan-calligraphy"
+        >
+      </div>
+    </section>
+
+    <!-- الأيام الوطنية الأربعة بالشعارات الخطية الرسمية -->
+    <section class="four-days-grid" aria-label="الأيام الوطنية الأربعة">
+      <button type="button" class="day-pillar-card pillar-wafa" data-jump-chapter="1">
+        <span class="day-pillar-date">٥ كانون الأول</span>
+        <img src="syrian-national-day-identity/syrian-national-day-identity/logo/day-wafa-white.svg" alt="يوم الوفاء" class="day-pillar-svg">
+        <span class="day-pillar-summary">وفاءً للشهداء والمعتقلين والجرحى وأمهات الصبر</span>
+      </button>
+
+      <button type="button" class="day-pillar-card pillar-dhikra" data-jump-chapter="3">
+        <span class="day-pillar-date">٦ كانون الأول</span>
+        <img src="syrian-national-day-identity/syrian-national-day-identity/logo/day-dhikra-white.svg" alt="يوم الذكرى" class="day-pillar-svg">
+        <span class="day-pillar-summary">استحضار قيم الحرية والعدالة والكرامة في المدن السورية</span>
+      </button>
+
+      <button type="button" class="day-pillar-card pillar-nasr" data-jump-chapter="5">
+        <span class="day-pillar-date">٧ كانون الأول</span>
+        <img src="syrian-national-day-identity/syrian-national-day-identity/logo/day-nasr-white.svg" alt="يوم النصر" class="day-pillar-svg">
+        <span class="day-pillar-summary">توحّد الصفوف وكسر قيود السجون ولقاء العائلات</span>
+      </button>
+
+      <button type="button" class="day-pillar-card pillar-watani" data-jump-chapter="6">
+        <span class="day-pillar-date">٨ كانون الأول</span>
+        <img src="syrian-national-day-identity/syrian-national-day-identity/logo/day-watani-white.svg" alt="اليوم الوطني السوري" class="day-pillar-svg">
+        <span class="day-pillar-summary">ذروة التحرير وبداية بناء سوريا الجديدة تحت راية واحدة</span>
+      </button>
+    </section>
+
+    <!-- المسرح السينمائي الممتد (8 فصول) -->
+    <section id="stageTheater" class="stage-theater mood-solemn" aria-live="polite">
+      <div id="theaterBackdrop" class="theater-backdrop"></div>
+      <div class="theater-vignette"></div>
+
+      <div class="theater-topbar">
+        <div class="theater-step-pill">
+          <span id="theaterStepLabel">الفصل 01 من 08</span>
+        </div>
+
+        <button id="autoTourBtn" type="button" class="btn btn-cream" style="padding: 8px 16px; font-size: 0.84rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span id="autoTourLabel">تشغيل الجولة التلقائية</span>
+        </button>
+      </div>
+
+      <div id="theaterContent" class="theater-content"></div>
+
+      <div class="theater-progress-track" aria-hidden="true">
+        <div id="tourProgressFill" class="theater-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- شريط الفصول الثمانية -->
+    <section id="filmstripGrid" class="filmstrip-grid" role="tablist" aria-label="فصول الخط الزمني الثمانية"></section>
+
+    <!-- خريطة سوريا التفاعلية -->
+    <section class="official-card syria-map-section" aria-label="خريطة سوريا التفاعلية">
+      <div class="section-header-bar" style="margin-bottom: 8px;">
+        <div>
+          <div class="section-kicker">استكشف جغرافيا التحرير والنصر</div>
+          <h2 class="section-title-lg" style="font-size: 1.5rem;">خريطة سوريا التفاعلية: مدن الصمود والتحرير</h2>
+        </div>
+      </div>
+
+      <div class="syria-map-grid">
+        <div class="syria-svg-wrap">
+          <svg id="syriaMapSvg" class="syria-map-svg" viewBox="0 0 460 390" role="img" aria-label="خريطة سوريا التفاعلية">
+            <!-- حدود جغرافية مبسطة للجمهورية العربية السورية -->
+            <path class="syria-land" d="M 65 95 L 125 65 L 220 55 L 340 48 L 415 58 L 430 90 L 395 155 L 345 225 L 265 275 L 165 320 L 110 355 L 62 340 L 58 285 L 48 220 L 42 155 Z"></path>
+            <!-- نقاط المحافظات التفاعلية -->
+            <g id="mapPinsLayer"></g>
+          </svg>
+        </div>
+
+        <article id="mapDetailCard" class="map-detail-card" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- قيم التحرير الأربعة من دليل الهوية -->
+    <section class="values-band" aria-label="قيم اليوم الوطني السوري">
+      <div class="value-tile tile-red">
+        <div class="value-tile-label">ثورة</div>
+        <p class="value-tile-text">انطلقت من إرادة شعبٍ رفض الظلم وصمد أربعة عشر عاماً.</p>
+      </div>
+      <div class="value-tile tile-cream">
+        <div class="value-tile-label">حرية</div>
+        <p class="value-tile-text">أشرقت بكسر قيود المعتقلين وعودة المهجّرين إلى ديارهم.</p>
+      </div>
+      <div class="value-tile tile-green">
+        <div class="value-tile-label">عدالة</div>
+        <p class="value-tile-text">تصون كرامة المواطن وتبني دولة القانون والمؤسسات.</p>
+      </div>
+      <div class="value-tile tile-dark">
+        <div class="value-tile-label">بناء</div>
+        <p class="value-tile-text">مسؤولية طلابنا وشبابنا اليوم تحت شعار: استعدناها.. ونبنيها معاً.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="kioskIdleToast" class="kiosk-idle-toast" role="status"></div>
+
+  <!-- نافذة لوحة تحكم المعلم المشرف -->
+  <div id="supervisorModal" class="supervisor-modal-backdrop" role="dialog" aria-modal="true" aria-label="لوحة تحكم المعلم المشرف">
+    <div class="supervisor-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 1.15rem; color: var(--cream);">لوحة تحكم المعلم المشرف</h2>
+        <button id="supervisorCloseBtn" type="button" class="lightbox-close" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="supervisorBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-line-primary">
+        المدرسة: ثانوية الغزلانية | مدير المدرسة: الأستاذ نادر عيد | الأستاذ المشرف: الأستاذ إسماعيل فرح
+      </p>
+      <p class="footer-line-secondary">
+        تنفيذ: طلاب قاعة المعلوماتية — معرض يوم النصر والتحرير
+      </p>
+    </div>
+  </footer>
+
+  <script src="stage-1.js"></script>
+</body>
+</html>

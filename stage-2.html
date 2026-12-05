@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة النصر والتحرير — المحطة 02: معرض الذاكرة البصرية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/arabic-white.svg"
+          alt="اليوم الوطني السوري — عيد التحرير"
+          class="brand-logo-img"
+        >
+        <div class="brand-titles">
+          <span class="brand-title">رحلة النصر والتحرير</span>
+          <span class="brand-subtitle">استعدناها.. ونبنيها معاً</span>
+        </div>
+      </div>
+
+      <nav class="station-dock" aria-label="التنقل بين محطات المعرض">
+        <a href="stage-1.html" class="station-step-link">
+          <span class="station-step-num">01</span>
+          <span>البداية والذاكرة</span>
+        </a>
+        <a href="stage-2.html" class="station-step-link active">
+          <span class="station-step-num">02</span>
+          <span>الذاكرة البصرية</span>
+        </a>
+        <a href="stage-3.html" class="station-step-link">
+          <span class="station-step-num">03</span>
+          <span>تحدّي المعرفة</span>
+        </a>
+        <a href="stage-4.html" class="station-step-link">
+          <span class="station-step-num">04</span>
+          <span>سوريا المستقبل</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" type="button" class="sound-toggle-btn" title="تفعيل أو كتم المؤثرات الصوتية" aria-label="تبديل الصوت">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <div class="stage-badge" aria-label="المحطة الحالية">
+          <span class="stage-badge-dot"></span>
+          <span class="stage-badge-num">المحطة 02</span>
+          <span class="stage-badge-sep">|</span>
+          <span>الذاكرة البصرية</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="section-header-bar">
+      <div>
+        <div class="section-kicker">أصوات وصور من التضحية والنصر</div>
+        <h1 class="section-title-lg">منصة الذاكرة البصرية والاحتفالات</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/slogan-h-white.svg"
+          alt="استعدناها.. ونبنيها معاً"
+          style="height: 36px; width: auto;"
+        >
+        <a href="stage-3.html" class="btn btn-primary" style="padding: 9px 16px; font-size: 0.85rem;">
+          <span>المحطة 03: تحدّي المعرفة</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- منصة العرض ثلاثية الأبعاد -->
+    <section class="official-card coverflow-stage" aria-label="منصة العرض التفاعلي ثلاثية الأبعاد">
+      <div class="coverflow-viewport" id="coverflowViewport">
+        <button id="cfPrevBtn" type="button" class="coverflow-nav-btn coverflow-prev" aria-label="الصورة السابقة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div id="coverflowSlides" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;"></div>
+
+        <button id="cfNextBtn" type="button" class="coverflow-nav-btn coverflow-next" aria-label="الصورة التالية">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div id="coverflowCaption" class="coverflow-caption-bar"></div>
+    </section>
+
+    <!-- أزرار التصفية والشبكة التحريرية -->
+    <div id="filterBar" class="filter-bar" role="tablist" aria-label="تصفية الصور حسب الفئة"></div>
+    <section id="galleryGrid" class="gallery-grid" aria-label="معرض الصور"></section>
+  </main>
+
+  <!-- عارض تكبير الصور (Lightbox Pro) -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span id="lightboxCounter" class="lightbox-counter">1 / 14</span>
+        <div class="lightbox-tools">
+          <button id="lightboxSlideshowBtn" type="button" class="lightbox-tool-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="lightboxSlideshowLabel">عرض تلقائي</span>
+          </button>
+
+          <button id="lightboxZoomBtn" type="button" class="lightbox-tool-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>تكبير</span>
+          </button>
+
+          <button id="lightboxClose" type="button" class="lightbox-close" aria-label="إغلاق العارض">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-body">
+        <div id="lightboxMediaWrap" class="lightbox-media-wrap">
+          <button id="lightboxPrev" type="button" class="lightbox-nav-btn lightbox-nav-prev" aria-label="الصورة السابقة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <div id="lightboxMediaFrame" class="media-frame"></div>
+
+          <button id="lightboxNext" type="button" class="lightbox-nav-btn lightbox-nav-next" aria-label="الصورة التالية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-info">
+          <span id="lightboxCategory" class="gallery-card-tag"></span>
+          <h2 id="lightboxTitle" class="lightbox-title"></h2>
+          <div class="lightbox-meta-row">
+            <span id="lightboxLocation"></span>
+            <span>|</span>
+            <span id="lightboxDate"></span>
+          </div>
+          <p id="lightboxStory" class="lightbox-story"></p>
+        </div>
+      </div>
+
+      <div id="lightboxThumbs" class="lightbox-thumbs" aria-label="مصغرات الصور"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-line-primary">
+        المدرسة: ثانوية الغزلانية | مدير المدرسة: الأستاذ نادر عيد | الأستاذ المشرف: الأستاذ إسماعيل فرح
+      </p>
+      <p class="footer-line-secondary">
+        تنفيذ: طلاب قاعة المعلوماتية — معرض يوم النصر والتحرير
+      </p>
+    </div>
+  </footer>
+
+  <script src="stage-2.js"></script>
+</body>
+</html>

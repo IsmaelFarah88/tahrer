@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة النصر والتحرير — المحطة 03: تحدّي المعرفة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/arabic-white.svg"
+          alt="اليوم الوطني السوري — عيد التحرير"
+          class="brand-logo-img"
+        >
+        <div class="brand-titles">
+          <span class="brand-title">رحلة النصر والتحرير</span>
+          <span class="brand-subtitle">استعدناها.. ونبنيها معاً</span>
+        </div>
+      </div>
+
+      <nav class="station-dock" aria-label="التنقل بين محطات المعرض">
+        <a href="stage-1.html" class="station-step-link">
+          <span class="station-step-num">01</span>
+          <span>البداية والذاكرة</span>
+        </a>
+        <a href="stage-2.html" class="station-step-link">
+          <span class="station-step-num">02</span>
+          <span>الذاكرة البصرية</span>
+        </a>
+        <a href="stage-3.html" class="station-step-link active">
+          <span class="station-step-num">03</span>
+          <span>تحدّي المعرفة</span>
+        </a>
+        <a href="stage-4.html" class="station-step-link">
+          <span class="station-step-num">04</span>
+          <span>سوريا المستقبل</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="supervisorOpenBtn" type="button" class="supervisor-trigger-btn" title="لوحة تحكم المعلم المشرف">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>لوحة المشرف</span>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="sound-toggle-btn" title="تفعيل أو كتم المؤثرات الصوتية" aria-label="تبديل الصوت">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <div class="stage-badge" aria-label="المحطة الحالية">
+          <span class="stage-badge-dot"></span>
+          <span class="stage-badge-num">المحطة 03</span>
+          <span class="stage-badge-sep">|</span>
+          <span>تحدّي المعرفة</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="section-header-bar">
+      <div>
+        <div class="section-kicker">منصة التحدي الثقافي — بطاقات مساعدة ولوحة شرف محلية</div>
+        <h1 class="section-title-lg">تحدّي المعرفة: ذاكرة الوطن والمدن</h1>
+      </div>
+    </div>
+
+    <section class="official-card quiz-kiosk">
+      <!-- شاشة البداية -->
+      <div id="startScreen" class="quiz-screen active">
+        <div class="quiz-start-grid">
+          <div>
+            <h2 class="theater-title" style="font-size: 1.6rem;">سجّل اسمك واختر مسار التحدي</h2>
+            <p class="theater-desc" style="margin-bottom: 18px;">
+              عشرة أسئلة بصرية مع بطاقات مساعدة (حذف إجابتين وتلميح تاريخي)، ونظام نقاط تراكمي وحفظ تلقائي يحفظ تقدمك حتى عند انقطاع الكهرباء.
+            </p>
+            <div id="resumeBanner" class="quiz-hint-box" style="margin-bottom: 16px;"></div>
+            <form id="startForm" novalidate>
+              <div class="form-group">
+                <label for="visitorNameInput" class="form-label">الاسم الكامل للزائر</label>
+                <input
+                  id="visitorNameInput"
+                  type="text"
+                  class="form-input"
+                  placeholder="مثال: أحمد محمود العلي"
+                  maxlength="60"
+                  autocomplete="off"
+                  required
+                >
+                <div id="nameError" class="form-error" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">نمط التحدي</span>
+                <div class="mode-pills" role="radiogroup" aria-label="نمط التحدي">
+                  <div>
+                    <input id="modeRelaxed" type="radio" name="quizMode" value="relaxed" class="mode-pill-input" checked>
+                    <label for="modeRelaxed" class="mode-pill-label">
+                      <span class="mode-pill-title">المسار المعرفي</span>
+                      <span class="mode-pill-sub">تصفّح هادئ بدون مؤقت</span>
+                    </label>
+                  </div>
+                  <div>
+                    <input id="modeSpeed" type="radio" name="quizMode" value="speed" class="mode-pill-input">
+                    <label for="modeSpeed" class="mode-pill-label">
+                      <span class="mode-pill-title">تحدي السرعة</span>
+                      <span class="mode-pill-sub">٢٠ ثانية للسؤال + نقاط مضاعفة</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <span>ابدأ التحدي (10 أسئلة)</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <div class="quiz-visual-card">
+            <img src="images/gallery-9.jpg" alt="احتفالات النصر في الجامع الأموي">
+            <div class="quiz-visual-caption">استعدناها.. ونبنيها معاً — اختبر معرفتك الوطنية</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شاشة الأسئلة -->
+      <div id="questionScreen" class="quiz-screen" aria-live="polite">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-meta">
+            <span id="questionCounter">السؤال 1 من 10</span>
+            <span id="streakBadge" class="streak-badge" style="display: none;"></span>
+            <span id="timerPill" class="quiz-timer-pill" style="display: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="timerSeconds">20</span>
+              <span>ث</span>
+            </span>
+            <span id="scoreCounter">النقاط: 0</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="progressFill" class="quiz-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-play-grid">
+          <div>
+            <div class="lifelines-bar">
+              <button id="lifeline5050Btn" type="button" class="lifeline-btn">
+                <span>حذف إجابتين (50/50)</span>
+                <span id="lifeline5050Count" class="lifeline-count">2</span>
+              </button>
+              <button id="lifelineHintBtn" type="button" class="lifeline-btn">
+                <span>تلميح تاريخي</span>
+                <span id="lifelineHintCount" class="lifeline-count">2</span>
+              </button>
+            </div>
+
+            <div id="hintBox" class="quiz-hint-box"></div>
+            <h2 id="questionText" class="quiz-question-text"></h2>
+            <div id="optionsContainer" class="quiz-options"></div>
+
+            <div id="feedbackBox" class="quiz-feedback">
+              <div id="feedbackStatus" class="quiz-feedback-status"></div>
+              <p id="feedbackFact" class="quiz-feedback-fact"></p>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button id="nextQuestionBtn" type="button" class="btn btn-primary" style="display: none;">
+                <span id="nextBtnLabel">السؤال التالي</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-visual-card">
+            <img id="questionVisualImg" src="images/gallery-10.jpg" alt="صورة السؤال">
+            <div id="questionVisualCaption" class="quiz-visual-caption"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شاشة الختام (شهادة التقدير الرسمية) -->
+      <div id="resultScreen" class="quiz-screen">
+        <div class="certificate-card">
+          <div class="certificate-logos">
+            <img
+              src="syrian-national-day-identity/syrian-national-day-identity/logo/arabic-black.svg"
+              alt="اليوم الوطني السوري"
+            >
+            <img
+              src="syrian-national-day-identity/syrian-national-day-identity/logo/slogan-h-black.svg"
+              alt="استعدناها.. ونبنيها معاً"
+              style="height: 38px;"
+            >
+          </div>
+
+          <h2 id="certVisitorName" class="certificate-name"></h2>
+          <div id="certHonorTitle" class="certificate-title-badge"></div>
+          <p id="certScoreText" class="certificate-score"></p>
+          <p style="margin: 14px auto 0; font-size: 0.9rem; color: #3A3E3F;">
+            ثانوية الغزلانية — قاعة المعلوماتية | شهادة تقدير ومشاركة في معرض رحلة النصر والتحرير
+          </p>
+        </div>
+
+        <div id="resultMetrics" class="result-metrics-grid"></div>
+
+        <div class="cert-actions">
+          <button id="printCertBtn" type="button" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>طباعة / حفظ الشهادة</span>
+          </button>
+
+          <button id="restartQuizBtn" type="button" class="btn btn-cream">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>إعادة التحدي للزائر التالي</span>
+          </button>
+
+          <a href="stage-4.html" class="btn btn-primary">
+            <span>المحطة 04: جدار سوريا المستقبل</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة الشرف المحلية (Leaderboard) -->
+    <section id="leaderboardCard" class="official-card leaderboard-card" aria-label="لوحة الشرف">
+      <div class="leaderboard-header">
+        <div>
+          <div class="section-kicker" style="margin-bottom: 2px;">أبرز المشاركين في قاعة المعلوماتية (محفوظ تلقائياً)</div>
+          <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--cream);">لوحة الشرف المحلية</h2>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="exportBoardBtn" type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.78rem;">
+            <span>حفظ نسخة (.json)</span>
+          </button>
+          <label for="importBoardInput" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.78rem; margin: 0;">
+            <span>استعادة نسخة</span>
+          </label>
+          <input id="importBoardInput" type="file" accept=".json" style="display: none;">
+          <button id="clearLeaderboardBtn" type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.78rem;">
+            <span>تصفير اللوحة</span>
+          </button>
+        </div>
+      </div>
+      <div id="leaderboardList" class="leaderboard-list"></div>
+    </section>
+  </main>
+
+  <div id="kioskIdleToast" class="kiosk-idle-toast" role="status"></div>
+
+  <div id="supervisorModal" class="supervisor-modal-backdrop" role="dialog" aria-modal="true" aria-label="لوحة تحكم المعلم المشرف">
+    <div class="supervisor-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 1.15rem; color: var(--cream);">لوحة تحكم المعلم المشرف</h2>
+        <button id="supervisorCloseBtn" type="button" class="lightbox-close" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="supervisorBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-line-primary">
+        المدرسة: ثانوية الغزلانية | مدير المدرسة: الأستاذ نادر عيد | الأستاذ المشرف: الأستاذ إسماعيل فرح
+      </p>
+      <p class="footer-line-secondary">
+        تنفيذ: طلاب قاعة المعلوماتية — معرض يوم النصر والتحرير
+      </p>
+    </div>
+  </footer>
+
+  <script src="stage-3.js"></script>
+</body>
+</html>

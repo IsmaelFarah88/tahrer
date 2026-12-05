@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة النصر والتحرير — المحطة 04: جدار سوريا المستقبل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/arabic-white.svg"
+          alt="اليوم الوطني السوري — عيد التحرير"
+          class="brand-logo-img"
+        >
+        <div class="brand-titles">
+          <span class="brand-title">رحلة النصر والتحرير</span>
+          <span class="brand-subtitle">استعدناها.. ونبنيها معاً</span>
+        </div>
+      </div>
+
+      <nav class="station-dock" aria-label="التنقل بين محطات المعرض">
+        <a href="stage-1.html" class="station-step-link">
+          <span class="station-step-num">01</span>
+          <span>البداية والذاكرة</span>
+        </a>
+        <a href="stage-2.html" class="station-step-link">
+          <span class="station-step-num">02</span>
+          <span>الذاكرة البصرية</span>
+        </a>
+        <a href="stage-3.html" class="station-step-link">
+          <span class="station-step-num">03</span>
+          <span>تحدّي المعرفة</span>
+        </a>
+        <a href="stage-4.html" class="station-step-link active">
+          <span class="station-step-num">04</span>
+          <span>سوريا المستقبل</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="supervisorOpenBtn" type="button" class="supervisor-trigger-btn" title="لوحة تحكم المعلم المشرف">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>لوحة المشرف</span>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="sound-toggle-btn" title="تفعيل أو كتم المؤثرات الصوتية" aria-label="تبديل الصوت">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <div class="stage-badge" aria-label="المحطة الحالية">
+          <span class="stage-badge-dot"></span>
+          <span class="stage-badge-num">المحطة 04</span>
+          <span class="stage-badge-sep">|</span>
+          <span>سوريا المستقبل</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="official-card wall-hero-banner">
+      <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+        <img
+          src="syrian-national-day-identity/syrian-national-day-identity/logo/slogan-h-white.svg"
+          alt="استعدناها.. ونبنيها معاً"
+          style="height: 48px; width: auto;"
+        >
+        <div>
+          <div class="section-kicker">ختام رحلة النصر والتحرير — ميثاق الأجيال</div>
+          <h1 class="section-title-lg">جدار سوريا المستقبل</h1>
+        </div>
+      </div>
+
+      <div class="wall-stats-bar">
+        <div class="wall-stat-pill">
+          <span id="statTotal" class="wall-stat-num">0</span>
+          <span class="wall-stat-label">إجمالي الرسائل</span>
+        </div>
+        <div class="wall-stat-pill">
+          <span id="statStudents" class="wall-stat-num">0</span>
+          <span class="wall-stat-label">مشاركات الطلاب</span>
+        </div>
+        <div class="wall-stat-pill">
+          <span id="statLikes" class="wall-stat-num">0</span>
+          <span class="wall-stat-label">تأييدات الزوار</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wall-layout">
+      <!-- لوحة الإدخال الجانبية -->
+      <aside class="official-card wall-form-panel">
+        <h2 class="panel-heading">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>أضف رسالتك إلى الجدار</span>
+        </h2>
+
+        <form id="wishForm" novalidate>
+          <div class="form-group">
+            <label for="wishAuthorInput" class="form-label">الاسم</label>
+            <input
+              id="wishAuthorInput"
+              type="text"
+              class="form-input"
+              placeholder="اكتب اسمك هنا"
+              maxlength="50"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">الصفة</span>
+            <div class="role-pills" role="radiogroup" aria-label="الصفة">
+              <div>
+                <input id="roleStudent" type="radio" name="visitorRole" value="طالب" class="role-pill-input" checked>
+                <label for="roleStudent" class="role-pill-label">طالب</label>
+              </div>
+              <div>
+                <input id="roleTeacher" type="radio" name="visitorRole" value="معلم" class="role-pill-input">
+                <label for="roleTeacher" class="role-pill-label">معلم</label>
+              </div>
+              <div>
+                <input id="roleGuest" type="radio" name="visitorRole" value="ضيف" class="role-pill-input">
+                <label for="roleGuest" class="role-pill-label">ضيف</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="wishMessageInput" class="form-label">أمنيتك لسوريا المستقبل</label>
+            <div id="inspirationChips" class="inspiration-chips" aria-label="عبارات ملهمة سريعة"></div>
+            <textarea
+              id="wishMessageInput"
+              class="form-textarea"
+              rows="4"
+              maxlength="180"
+              placeholder="اكتب أمنيتك لسوريا الغد (بحد أقصى 180 حرفاً)..."
+              required
+            ></textarea>
+            <div class="char-counter-row">
+              <span id="wishError" class="form-error" role="alert"></span>
+              <span id="charCounter" class="char-counter">0 / 180</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>تثبيت الرسالة على الجدار</span>
+          </button>
+        </form>
+      </aside>
+
+      <!-- شبكة البطاقات الحية -->
+      <div>
+        <div class="wall-board-header">
+          <div class="wall-filter-row" id="wallFilterRow"></div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span id="autoSaveBadge" style="font-size: 0.76rem; color: var(--green-tint-3); font-weight: 600;">حفظ تلقائي مفعّل</span>
+            <button id="exportJsonBtn" type="button" class="btn btn-outline" style="padding: 8px 12px; font-size: 0.8rem;">
+              <span>نسخة احتياطية (.json)</span>
+            </button>
+            <label for="importJsonInput" class="btn btn-outline" style="padding: 8px 12px; font-size: 0.8rem; margin: 0;">
+              <span>استعادة</span>
+            </label>
+            <input id="importJsonInput" type="file" accept=".json" style="display: none;">
+            <button id="exportTxtBtn" type="button" class="btn btn-outline" style="padding: 8px 14px; font-size: 0.84rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>تصدير الرسائل (.txt)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="wishGrid" class="wish-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kioskIdleToast" class="kiosk-idle-toast" role="status"></div>
+
+  <div id="supervisorModal" class="supervisor-modal-backdrop" role="dialog" aria-modal="true" aria-label="لوحة تحكم المعلم المشرف">
+    <div class="supervisor-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 1.15rem; color: var(--cream);">لوحة تحكم المعلم المشرف</h2>
+        <button id="supervisorCloseBtn" type="button" class="lightbox-close" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="supervisorBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-line-primary">
+        المدرسة: ثانوية الغزلانية | مدير المدرسة: الأستاذ نادر عيد | الأستاذ المشرف: الأستاذ إسماعيل فرح
+      </p>
+      <p class="footer-line-secondary">
+        تنفيذ: طلاب قاعة المعلوماتية — معرض يوم النصر والتحرير
+      </p>
+    </div>
+  </footer>
+
+  <script src="stage-4.js"></script>
+</body>
+</html>
