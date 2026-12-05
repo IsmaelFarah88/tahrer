@@ -1868,4 +1868,11 @@ body::before {
   .coverflow-slide { width: 88%; }
   .four-days-grid, .values-band, .gallery-grid, .quiz-options, .filmstrip-grid { grid-template-columns: 1fr; }
   .gallery-card.featured { grid-column: span 1; }
+
+  /* تحسينات اللمس على الهاتف */
+  .form-input, .form-textarea { font-size: 16px; } /* يمنع تكبير iOS التلقائي عند الكتابة */
+  .sound-toggle-btn { width: 40px; height: 40px; }
+  .filter-tab, .inspiration-chip, .lifeline-btn { min-height: 38px; }
+  .station-dock { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .station-dock::-webkit-scrollbar { display: none; }
 }
